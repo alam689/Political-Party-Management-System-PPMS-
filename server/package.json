@@ -1,0 +1,14 @@
+{
+  "name": "ppms-ai-proxy",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Backend proxy that calls the Claude API for the PPMS AI Assistant",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "express": "^4.21.2"
+  }
+}
