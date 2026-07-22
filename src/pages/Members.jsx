@@ -103,22 +103,22 @@ export default function Members() {
           <div className="toolbar-filter">
             <SlidersHorizontal size={15} className="tf-ic" />
             <SearchableSelect
-              options={WING_OPTS} value={wing} onChange={setWing} placeholder="Wing"
+              label="Wing" options={WING_OPTS} value={wing} onChange={setWing} placeholder="Wing"
             />
           </div>
           <div className="toolbar-filter">
             <SearchableSelect
-              options={DISTRICT_OPTS} value={district} onChange={onDistrict} placeholder="District"
+              label="District" options={DISTRICT_OPTS} value={district} onChange={onDistrict} placeholder="District"
             />
           </div>
           <div className="toolbar-filter">
             <SearchableSelect
-              options={thanaOpts} value={thana} onChange={setThana} placeholder="Thana / Upazila"
+              label="Thana" options={thanaOpts} value={thana} onChange={setThana} placeholder="Thana / Upazila"
             />
           </div>
           <div className="toolbar-filter">
             <SearchableSelect
-              options={["All", ...STATUSES]} value={status} onChange={setStatus} placeholder="Status"
+              label="Status" options={["All", ...STATUSES]} value={status} onChange={setStatus} placeholder="Status"
             />
           </div>
         </div>

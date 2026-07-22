@@ -9,6 +9,7 @@ export default function SearchableSelect({
   onChange,
   options = [],
   placeholder = "Select…",
+  label,
   disabled = false,
   allowCustom = false,
   icon: Icon,
@@ -81,9 +82,13 @@ export default function SearchableSelect({
             value={query}
             onChange={(e) => { setQuery(e.target.value); setHl(0); }}
             onKeyDown={onKeyDown}
-            placeholder={value ? `Search… (${value})` : `Search ${placeholder.toLowerCase()}…`}
+            placeholder={label ? `Search ${label.toLowerCase()}…` : "Search…"}
             autoComplete="off"
           />
+        ) : label ? (
+          <span className="combo-value">
+            <span className="combo-lead">{label}:</span> {value || "All"}
+          </span>
         ) : (
           <span className={`combo-value ${value ? "" : "ph"}`}>
             {value || placeholder}

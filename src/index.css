@@ -1292,8 +1292,16 @@ table.data tbody tr:last-child td { border-bottom: none; }
   flex: 1; border: none; background: transparent; outline: none;
   font-size: 14px; color: var(--text);
 }
-.combo-control .combo-value { flex: 1; font-size: 14px; color: var(--text); }
+.combo-control .combo-value {
+  flex: 1; min-width: 0;
+  font-size: 14px; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .combo-control .combo-value.ph { color: var(--text-faint); }
+.combo-control .combo-value .combo-lead {
+  color: var(--text-faint);
+  font-weight: 600;
+}
 .combo-control .chev { flex: none; color: var(--text-faint); transition: transform var(--transition); }
 .combo.open .combo-control .chev { transform: rotate(180deg); }
 
