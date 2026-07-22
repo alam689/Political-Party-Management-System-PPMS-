@@ -1,11 +1,15 @@
 import { useState, useMemo } from "react";
 import { createPortal } from "react-dom";
+import { useNavigate } from "react-router-dom";
 import {
   Users, Plus, Download, Search, X, CreditCard, SlidersHorizontal,
 } from "lucide-react";
 import { Breadcrumb, PageHeader, KpiStrip } from "../components/ui.jsx";
 import SearchableSelect from "../components/SearchableSelect.jsx";
 import MemberCard from "../components/MemberCard.jsx";
+import PaymentGateway from "../components/PaymentGateway.jsx";
+import { useToast } from "../context/ToastContext.jsx";
+import { feeFor, formatTk } from "../data/fees.js";
 import {
   MEMBERS, WINGS, STATUSES, STATUS_TONE,
 } from "../data/members.js";
@@ -24,12 +28,16 @@ const KPIS = [
 ];
 
 export default function Members() {
+  const navigate = useNavigate();
+  const toast = useToast();
   const [q, setQ] = useState("");
   const [wing, setWing] = useState("All");
   const [district, setDistrict] = useState("All");
   const [thana, setThana] = useState("All");
   const [status, setStatus] = useState("All");
   const [selected, setSelected] = useState(null);
+  const [payFor, setPayFor] = useState(null);
+  const [paidIds, setPaidIds] = useState(() => new Set());
 
   // Thana options depend on the selected district (cascading).
   const thanaOpts = useMemo(() => {
@@ -62,8 +70,12 @@ export default function Members() {
         subtitle="Search, verify and manage the party's members and supporters — and issue their digital membership cards."
         actions={
           <>
-            <button className="btn btn-ghost"><Download size={15} /> Export</button>
-            <button className="btn btn-primary"><Plus size={15} /> New Member</button>
+            <button className="btn btn-ghost" onClick={() => toast("Preparing the member directory export…")}>
+              <Download size={15} /> Export
+            </button>
+            <button className="btn btn-primary" onClick={() => navigate("/register")}>
+              <Plus size={15} /> New Member
+            </button>
           </>
         }
       />
@@ -137,7 +149,15 @@ export default function Members() {
                   <td>{m.district}</td>
                   <td>{m.thana}</td>
                   <td><span className={`pill tone-${STATUS_TONE[m.status]}`}>{m.status}</span></td>
-                  <td>{m.feePaid ? <span className="pill tone-green">Paid</span> : <span className="pill tone-rose">Due</span>}</td>
+                  <td>
+                    {(m.feePaid || paidIds.has(m.id))
+                      ? <span className="pill tone-green">Paid</span>
+                      : (
+                        <button className="btn btn-primary" style={{ padding: "5px 11px", fontSize: 12.5 }} onClick={() => setPayFor(m)}>
+                          <CreditCard size={13} /> Collect
+                        </button>
+                      )}
+                  </td>
                   <td style={{ textAlign: "right" }}>
                     <button className="btn btn-ghost" style={{ padding: "6px 11px" }} onClick={() => setSelected(m)}>
                       <CreditCard size={14} /> View
@@ -164,6 +184,18 @@ export default function Members() {
         </div>,
         document.body
       )}
+
+      <PaymentGateway
+        open={!!payFor}
+        amount={payFor ? feeFor(payFor) : 0}
+        purpose="Membership Fee · Annual 2026"
+        payer={payFor ? { name: payFor.name, id: payFor.id } : undefined}
+        onClose={() => setPayFor(null)}
+        onSuccess={(t) => {
+          setPaidIds((s) => new Set(s).add(payFor.id));
+          toast(`${formatTk(t.amount)} received from ${payFor.name} · ${t.txn}`, { tone: "success", title: "Fee collected" });
+        }}
+      />
     </div>
   );
 }

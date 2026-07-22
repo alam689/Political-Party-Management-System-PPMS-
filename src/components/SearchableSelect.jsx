@@ -81,7 +81,7 @@ export default function SearchableSelect({
             value={query}
             onChange={(e) => { setQuery(e.target.value); setHl(0); }}
             onKeyDown={onKeyDown}
-            placeholder={placeholder}
+            placeholder={value ? `Search… (${value})` : `Search ${placeholder.toLowerCase()}…`}
             autoComplete="off"
           />
         ) : (

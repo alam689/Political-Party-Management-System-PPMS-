@@ -1,5 +1,6 @@
 import { Plus, Flag, Users, Network, Building2 } from "lucide-react";
 import { Breadcrumb, PageHeader, KpiStrip, Panel } from "../components/ui.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 import { WINGS, AFFILIATES } from "../data/wings.js";
 
 const ACCENT = "var(--accent-red)";
@@ -12,6 +13,7 @@ const KPIS = [
 ];
 
 export default function Wings() {
+  const toast = useToast();
   return (
     <div className="fade-in">
       <Breadcrumb items={[{ label: "Home", to: "/" }, { label: "Organization" }, { label: "Wings & Affiliates" }]} />
@@ -21,7 +23,7 @@ export default function Wings() {
         accent={ACCENT}
         title="Wings & Affiliates"
         subtitle="Youth, women, student, labour and professional wings — each with its own committee hierarchy from National to Ward, linked to the parent party."
-        actions={<button className="btn btn-danger"><Plus size={15} /> New Wing</button>}
+        actions={<button className="btn btn-danger" onClick={() => toast("The “New Wing” setup opens here.", { tone: "info" })}><Plus size={15} /> New Wing</button>}
       />
 
       <KpiStrip items={KPIS} accent={ACCENT} variant="module" />

@@ -1,5 +1,6 @@
 import { Plus, Settings2, Network, Layers, ListOrdered, GitBranch } from "lucide-react";
 import { Breadcrumb, PageHeader, KpiStrip, Panel } from "../components/ui.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 import {
   SCOPES, COMMITTEE_TYPES, POSITIONS, NATIONAL_ORGANOGRAM, LIFECYCLE,
 } from "../data/committees.js";
@@ -33,6 +34,7 @@ function OrgNode({ node, level = 0 }) {
 }
 
 export default function Committees() {
+  const toast = useToast();
   return (
     <div className="fade-in">
       <Breadcrumb items={[{ label: "Home", to: "/" }, { label: "Organization" }, { label: "Committees & Organogram" }]} />
@@ -44,8 +46,12 @@ export default function Committees() {
         subtitle="Metadata-driven structure: Committee Type × Administrative Scope × Position hierarchy — from National down to Ward and Unit, plus every wing and affiliate."
         actions={
           <>
-            <button className="btn btn-ghost"><Settings2 size={15} /> Configure</button>
-            <button className="btn btn-primary"><Plus size={15} /> New Committee</button>
+            <button className="btn btn-ghost" onClick={() => toast("Opening committee configuration…", { tone: "info" })}>
+              <Settings2 size={15} /> Configure
+            </button>
+            <button className="btn btn-primary" onClick={() => toast("The “New Committee” wizard opens here.", { tone: "info" })}>
+              <Plus size={15} /> New Committee
+            </button>
           </>
         }
       />
@@ -77,7 +83,7 @@ export default function Committees() {
       <div className="two-col">
         {/* Committee type master */}
         <Panel title="Committee Types" icon={Settings2}
-          action={<button className="btn btn-ghost" style={{ padding: "6px 12px" }}><Plus size={14} /> Add type</button>}>
+          action={<button className="btn btn-ghost" style={{ padding: "6px 12px" }} onClick={() => toast("The “Add committee type” form opens here.", { tone: "info" })}><Plus size={14} /> Add type</button>}>
           <div className="table-wrap">
             <table className="data">
               <thead>

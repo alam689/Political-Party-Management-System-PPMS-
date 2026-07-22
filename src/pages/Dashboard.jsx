@@ -1,8 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import {
   CalendarDays, Zap, Users, Landmark, Megaphone, Network,
-  UserPlus, HandCoins, CheckCircle2, AlertTriangle, Flag,
+  UserPlus, HandCoins, CheckCircle2, AlertTriangle, Flag, ArrowRight,
 } from "lucide-react";
 import { KpiStrip, Panel, Delta } from "../components/ui.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 import { WINGS } from "../data/wings.js";
 
 const DASH_KPIS = [
@@ -29,6 +31,8 @@ const COMMITTEE_STATUS = [
 ];
 
 export default function Dashboard() {
+  const navigate = useNavigate();
+  const toast = useToast();
   return (
     <div className="fade-in">
       <div className="greeting">
@@ -39,7 +43,9 @@ export default function Dashboard() {
             Tuesday, 14 July 2026 · Central Secretariat
           </div>
         </div>
-        <button className="btn btn-primary"><Zap size={15} /> Quick Actions</button>
+        <button className="btn btn-primary" onClick={() => toast("Quick Actions: register a member, collect a fee, log a donation…", { tone: "info", title: "Quick Actions" })}>
+          <Zap size={15} /> Quick Actions
+        </button>
       </div>
 
       <KpiStrip items={DASH_KPIS} />
@@ -90,12 +96,15 @@ export default function Dashboard() {
               Collected this month · 62% of monthly target
             </p>
             <div className="progress" style={{ marginTop: 12 }}><span style={{ width: "62%" }} /></div>
+            <button className="btn btn-primary" style={{ marginTop: 14, width: "100%", justifyContent: "center" }} onClick={() => navigate("/fees")}>
+              <HandCoins size={15} /> Go to fee collection <ArrowRight size={15} />
+            </button>
           </Panel>
         </div>
       </div>
 
       <div style={{ marginTop: 22 }}>
-        <Panel title="Wings at a Glance" icon={Flag} action={<a href="/wings" className="pill tone-red">12 wings</a>}>
+        <Panel title="Wings at a Glance" icon={Flag} action={<button className="pill tone-red" style={{ cursor: "pointer" }} onClick={() => navigate("/wings")}>12 wings</button>}>
           <div className="chip-grid">
             {WINGS.map((w) => (
               <div key={w.name} className="chip" style={{ "--tc": `var(--tone-${w.tone})` }}>

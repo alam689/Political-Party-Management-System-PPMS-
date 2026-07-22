@@ -5,6 +5,8 @@ import ModuleHome from "./pages/ModuleHome.jsx";
 import Committees from "./pages/Committees.jsx";
 import Wings from "./pages/Wings.jsx";
 import Members from "./pages/Members.jsx";
+import Fees from "./pages/Fees.jsx";
+import Donations from "./pages/Donations.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import { MODULES } from "./data/modules.js";
@@ -14,6 +16,8 @@ const CUSTOM = {
   committees: <Committees />,
   wings: <Wings />,
   members: <Members />,
+  fees: <Fees />,
+  donations: <Donations />,
 };
 
 export default function App() {

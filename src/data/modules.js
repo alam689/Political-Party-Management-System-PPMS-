@@ -8,6 +8,7 @@ import {
   Megaphone, Vote, ListChecks, UserCheck, CalendarDays, MessagesSquare,
   AlertOctagon, ClipboardList, Landmark, HandCoins, Boxes, Files,
   ListTodo, GraduationCap, BarChart3, PieChart, CalendarCheck, Newspaper,
+  Wallet,
 } from "lucide-react";
 
 export const MODULES = [
@@ -36,6 +37,11 @@ export const MODULES = [
       { title: "Member Categories", desc: "General, active, volunteer, leader, donor & wing tags.", count: "9 categories" },
       { title: "Renewals & Expiry", desc: "Automatic reminders and renewal workflow.", count: "44k due" },
     ],
+  },
+  {
+    key: "fees", label: "Membership Fees", route: "/fees", group: "Organization",
+    icon: Wallet, accent: "#2f8f6b", custom: "fees", badge: "৳4.2Cr",
+    tagline: "Collect annual & monthly dues online, track outstanding members and reconcile every payment.",
   },
   {
     key: "committees", label: "Committees & Organogram", route: "/committees",
@@ -288,7 +294,7 @@ export const MODULES = [
   },
   {
     key: "donations", label: "Donations", route: "/donations", group: "Operations",
-    icon: HandCoins, accent: "#3fae8e",
+    icon: HandCoins, accent: "#3fae8e", custom: "donations",
     tagline: "Track individual, corporate and online donations with receipts and compliance checks.",
     kpis: [
       { label: "Raised (YTD)", value: "৳ 54.8Cr", sub: "all donors", delta: "+14%", dir: "up" },

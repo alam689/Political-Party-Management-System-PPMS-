@@ -64,11 +64,16 @@ export function KpiStrip({ items, accent, variant = "dashboard" }) {
   );
 }
 
-export function FunctionTiles({ tiles, accent }) {
+export function FunctionTiles({ tiles, accent, onTileClick }) {
   return (
     <div className="tiles">
       {tiles.map((t, i) => (
-        <button key={i} className="tile" style={{ "--tc": accent || "var(--primary)" }}>
+        <button
+          key={i}
+          className="tile"
+          style={{ "--tc": accent || "var(--primary)" }}
+          onClick={() => onTileClick?.(t)}
+        >
           <div className="tile-ic">{t.icon ? <t.icon size={20} /> : dot()}</div>
           <h4>{t.title}</h4>
           <p>{t.desc}</p>

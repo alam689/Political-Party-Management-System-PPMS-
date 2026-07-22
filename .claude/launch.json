@@ -5,7 +5,8 @@
       "name": "ppms-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
-      "port": 5174
+      "port": 5175,
+      "autoPort": true
     }
   ]
 }
