@@ -67,17 +67,23 @@ export function KpiStrip({ items, accent, variant = "dashboard" }) {
 export function FunctionTiles({ tiles, accent }) {
   return (
     <div className="tiles">
-      {tiles.map((t, i) => (
-        <button key={i} className="tile" style={{ "--tc": accent || "var(--primary)" }}>
-          <div className="tile-ic">{t.icon ? <t.icon size={20} /> : dot()}</div>
-          <h4>{t.title}</h4>
-          <p>{t.desc}</p>
-          <div className="tile-foot">
-            <span>{t.count || "Open"}</span>
-            <ArrowRight size={15} className="arrow" />
-          </div>
-        </button>
-      ))}
+      {tiles.map((t, i) => {
+        const inner = (
+          <>
+            <div className="tile-ic">{t.icon ? <t.icon size={20} /> : dot()}</div>
+            <h4>{t.title}</h4>
+            <p>{t.desc}</p>
+            <div className="tile-foot">
+              <span>{t.count || "Open"}</span>
+              <ArrowRight size={15} className="arrow" />
+            </div>
+          </>
+        );
+        const style = { "--tc": accent || "var(--primary)" };
+        return t.to
+          ? <Link key={i} className="tile" style={style} to={t.to}>{inner}</Link>
+          : <button key={i} className="tile" style={style}>{inner}</button>;
+      })}
     </div>
   );
 }
