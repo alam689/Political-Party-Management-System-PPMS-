@@ -5,6 +5,9 @@ const STORAGE_KEY = "ppms-theme";
 
 function getInitialTheme() {
   if (typeof window === "undefined") return "light";
+  // ?theme=light|dark forces the initial theme (demo links, screenshots)
+  const forced = new URLSearchParams(window.location.search).get("theme");
+  if (forced === "light" || forced === "dark") return forced;
   const saved = window.localStorage.getItem(STORAGE_KEY);
   if (saved === "light" || saved === "dark") return saved;
   const prefersDark =

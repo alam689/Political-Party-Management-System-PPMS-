@@ -8,7 +8,11 @@ import {
   Megaphone, Vote, ListChecks, UserCheck, CalendarDays, MessagesSquare,
   AlertOctagon, ClipboardList, Landmark, HandCoins, Boxes, Files,
   ListTodo, GraduationCap, BarChart3, PieChart, CalendarCheck, Newspaper,
+<<<<<<< HEAD
   Wallet,
+=======
+  Store,
+>>>>>>> 4279b1af1c3f1080bd8607165dfaaea1156e63b7
 } from "lucide-react";
 
 export const MODULES = [
@@ -30,7 +34,7 @@ export const MODULES = [
       { label: "New This Month", value: "38,120", sub: "registrations", delta: "+8.6%", dir: "up" },
     ],
     tiles: [
-      { title: "Member Registration", desc: "Online enrolment with NID / passport verification.", count: "12.8k pending" },
+      { title: "Member Registration", desc: "Online enrolment with NID / passport verification.", count: "12.8k pending", to: "/members/registration" },
       { title: "Member Directory", desc: "Search, filter and segment the full member database.", count: "2.4M records" },
       { title: "Digital Membership Card", desc: "Generate QR / smart cards and verify in the app.", count: "1.9M issued" },
       { title: "Membership Fees", desc: "Annual & monthly dues, online payment and due lists.", count: "৳ 4.2Cr collected" },
@@ -51,7 +55,7 @@ export const MODULES = [
   },
   {
     key: "leadership", label: "Leadership", route: "/leadership", group: "Organization",
-    icon: Award, accent: "#8a6fd0",
+    icon: Award, accent: "#8a6fd0", custom: "leadership",
     tagline: "Appointments, portfolios, term history and biographies of party leaders.",
     kpis: [
       { label: "Central Leaders", value: "602", sub: "national bodies" },
@@ -73,7 +77,7 @@ export const MODULES = [
   },
   {
     key: "volunteers", label: "Volunteers", route: "/volunteers", group: "Organization",
-    icon: HeartHandshake, accent: "#2f8f6b",
+    icon: HeartHandshake, accent: "#2f8f6b", custom: "volunteers",
     tagline: "Skills, availability, training and campaign assignment of volunteers.",
     kpis: [
       { label: "Registered", value: "184,300", sub: "volunteers", delta: "+5.2%", dir: "up" },
@@ -92,7 +96,7 @@ export const MODULES = [
   /* --------------- ELECTION -------------- */
   {
     key: "campaigns", label: "Campaigns", route: "/campaigns", group: "Election",
-    icon: Megaphone, accent: "#c9743f",
+    icon: Megaphone, accent: "#c9743f", custom: "campaigns",
     tagline: "Plan, budget and run campaigns with volunteers, target areas and daily reporting.",
     kpis: [
       { label: "Active Campaigns", value: "26", sub: "nationwide" },
@@ -111,7 +115,7 @@ export const MODULES = [
   },
   {
     key: "elections", label: "Elections", route: "/elections", group: "Election",
-    icon: Vote, accent: "#3f8fd1",
+    icon: Vote, accent: "#3f8fd1", custom: "elections",
     tagline: "National election support — constituencies, polling centres, agents and the election-day dashboard.",
     kpis: [
       { label: "Constituencies", value: "300", sub: "seats contested" },
@@ -130,7 +134,7 @@ export const MODULES = [
   },
   {
     key: "internal-elections", label: "Internal Elections", route: "/internal-elections",
-    group: "Election", icon: ListChecks, accent: "#5ba3c2",
+    group: "Election", icon: ListChecks, accent: "#5ba3c2", custom: "internal-elections",
     tagline: "Conduct internal party elections — nominations, voter lists, digital voting and audit trail.",
     kpis: [
       { label: "Open Polls", value: "4", sub: "in progress" },
@@ -147,7 +151,7 @@ export const MODULES = [
   },
   {
     key: "voters", label: "Voter Database", route: "/voters", group: "Election",
-    icon: UserCheck, accent: "#67b0e6",
+    icon: UserCheck, accent: "#67b0e6", custom: "voters",
     tagline: "Constituency-level voter information, demographics and support level (subject to local law).",
     kpis: [
       { label: "Voters Tracked", value: "11.9M", sub: "records" },
@@ -166,7 +170,7 @@ export const MODULES = [
   /* -------------- ENGAGEMENT ------------- */
   {
     key: "events", label: "Events", route: "/events", group: "Engagement",
-    icon: CalendarDays, accent: "#c2882f",
+    icon: CalendarDays, accent: "#c2882f", custom: "events",
     tagline: "Meetings, conferences, rallies and press events with invitations, venues and attendance.",
     kpis: [
       { label: "Upcoming", value: "48", sub: "next 30 days" },
@@ -183,7 +187,7 @@ export const MODULES = [
   },
   {
     key: "communication", label: "Communication", route: "/communication", group: "Engagement",
-    icon: MessagesSquare, accent: "#4f9d9a",
+    icon: MessagesSquare, accent: "#4f9d9a", custom: "communication",
     tagline: "Reach members over SMS, email, WhatsApp, voice and push — with bulk messaging.",
     kpis: [
       { label: "Messages (MTD)", value: "3.4M", sub: "sent", delta: "+11%", dir: "up" },
@@ -200,7 +204,7 @@ export const MODULES = [
   },
   {
     key: "complaints", label: "Complaints", route: "/complaints", group: "Engagement",
-    icon: AlertOctagon, accent: "#c66262",
+    icon: AlertOctagon, accent: "#c66262", custom: "complaints",
     tagline: "Complaints, suggestions and misconduct reports through a tracked resolution workflow.",
     kpis: [
       { label: "Open", value: "384", sub: "unresolved", tone: "amber" },
@@ -217,7 +221,7 @@ export const MODULES = [
   },
   {
     key: "surveys", label: "Surveys", route: "/surveys", group: "Engagement",
-    icon: ClipboardList, accent: "#b574c2",
+    icon: ClipboardList, accent: "#b574c2", custom: "surveys",
     tagline: "Opinion polls, member and public surveys with charts, demographics and trends.",
     kpis: [
       { label: "Active Surveys", value: "9", sub: "collecting" },
@@ -235,7 +239,7 @@ export const MODULES = [
 
   {
     key: "meetings", label: "Meetings", route: "/meetings", group: "Engagement",
-    icon: CalendarCheck, accent: "#5ba3c2",
+    icon: CalendarCheck, accent: "#5ba3c2", custom: "meetings",
     tagline: "Schedule meetings with agendas, attendance, minutes, decisions and action-item follow-up.",
     kpis: [
       { label: "Scheduled", value: "142", sub: "next 30 days" },
@@ -254,7 +258,7 @@ export const MODULES = [
   },
   {
     key: "media", label: "Media", route: "/media", group: "Engagement",
-    icon: Newspaper, accent: "#c9743f",
+    icon: Newspaper, accent: "#c9743f", custom: "media",
     tagline: "Press releases, media contacts, interviews, a news archive and social-media posts.",
     kpis: [
       { label: "Press Releases", value: "312", sub: "published (YTD)" },
@@ -272,10 +276,31 @@ export const MODULES = [
     ],
   },
 
+  /* -------------- MARKETPLACE ------------ */
+  {
+    key: "marketplace", label: "Marketplace", route: "/marketplace", group: "Marketplace",
+    icon: Store, accent: "#d97b3a", badge: "New", custom: "marketplace",
+    tagline: "A member-to-member e-commerce space — verified members showcase, sell and buy products, with every sale contributing to the party fund.",
+    kpis: [
+      { label: "Active Sellers", value: "18,420", sub: "verified members", delta: "+9.4%", dir: "up" },
+      { label: "Listed Products", value: "96,300", sub: "live listings" },
+      { label: "Orders (MTD)", value: "41,880", sub: "this month", delta: "+12%", dir: "up" },
+      { label: "Fund Contribution", value: "৳ 1.4Cr", sub: "from sales (YTD)", tone: "green" },
+    ],
+    tiles: [
+      { title: "Seller Storefronts", desc: "Verified members open a shop linked to their membership ID.", count: "18.4k shops" },
+      { title: "Product Catalogue", desc: "Listings with photos, variants, stock and district-level delivery.", count: "96k items" },
+      { title: "Orders & Delivery", desc: "Cart, checkout, courier tracking and delivery confirmation.", count: "3.1k in transit" },
+      { title: "Payments & Payouts", desc: "bKash, Nagad, card and cash-on-delivery; weekly seller payouts.", count: "৳ 6.8Cr GMV" },
+      { title: "Reviews & Disputes", desc: "Buyer ratings, seller replies and a mediated dispute desk.", count: "142 open" },
+      { title: "Compliance & Fund Share", desc: "Prohibited-item screening and automatic party-fund contribution.", count: "2% default" },
+    ],
+  },
+
   /* -------------- OPERATIONS ------------- */
   {
     key: "finance", label: "Finance", route: "/finance", group: "Operations",
-    icon: Landmark, accent: "#2f8f6b",
+    icon: Landmark, accent: "#2f8f6b", custom: "finance",
     tagline: "Income, expenses, budgets and financial reports with full audit transparency.",
     kpis: [
       { label: "Income (YTD)", value: "৳ 96.4Cr", sub: "all sources", delta: "+7%", dir: "up" },
@@ -311,7 +336,7 @@ export const MODULES = [
   },
   {
     key: "assets", label: "Assets", route: "/assets", group: "Operations",
-    icon: Boxes, accent: "#cf8a3c",
+    icon: Boxes, accent: "#cf8a3c", custom: "assets",
     tagline: "Party offices, vehicles, equipment and campaign inventory.",
     kpis: [
       { label: "Offices", value: "1,240", sub: "nationwide" },
@@ -328,7 +353,7 @@ export const MODULES = [
   },
   {
     key: "documents", label: "Documents", route: "/documents", group: "Operations",
-    icon: Files, accent: "#6b7cce",
+    icon: Files, accent: "#6b7cce", custom: "documents",
     tagline: "Constitution, minutes, circulars, policies and media, centrally stored.",
     kpis: [
       { label: "Documents", value: "48,200", sub: "archived" },
@@ -345,7 +370,7 @@ export const MODULES = [
   },
   {
     key: "tasks", label: "Tasks", route: "/tasks", group: "Operations",
-    icon: ListTodo, accent: "#7d8ad1",
+    icon: ListTodo, accent: "#7d8ad1", custom: "tasks",
     tagline: "Assign work to members with deadlines, priority and progress tracking.",
     kpis: [
       { label: "Open Tasks", value: "1,860", sub: "assigned" },
@@ -362,7 +387,7 @@ export const MODULES = [
   },
   {
     key: "training", label: "Training", route: "/training", group: "Operations",
-    icon: GraduationCap, accent: "#5cb3aa",
+    icon: GraduationCap, accent: "#5cb3aa", custom: "training",
     tagline: "Political education — courses, calendars, attendance, certificates and assessments.",
     kpis: [
       { label: "Courses", value: "84", sub: "offered" },
@@ -381,7 +406,7 @@ export const MODULES = [
   /* --------------- INSIGHTS -------------- */
   {
     key: "analytics", label: "Analytics", route: "/analytics", group: "Insights",
-    icon: BarChart3, accent: "#3f8fd1",
+    icon: BarChart3, accent: "#3f8fd1", custom: "analytics",
     tagline: "Interactive KPIs and AI-assisted insights across membership, campaigns and finance.",
     kpis: [
       { label: "Member Growth", value: "+3.1%", sub: "MoM", delta: "+0.4%", dir: "up" },
@@ -398,7 +423,7 @@ export const MODULES = [
   },
   {
     key: "reports", label: "Reports", route: "/reports", group: "Insights",
-    icon: PieChart, accent: "#8a6fd0",
+    icon: PieChart, accent: "#8a6fd0", custom: "reports",
     tagline: "Generate and export membership, financial, committee and campaign reports.",
     kpis: [
       { label: "Report Types", value: "42", sub: "available" },
@@ -419,5 +444,5 @@ export const MODULE_BY_KEY = Object.fromEntries(MODULES.map((m) => [m.key, m]));
 
 /* Sidebar group order */
 export const GROUP_ORDER = [
-  "Main", "Organization", "Election", "Engagement", "Operations", "Insights",
+  "Main", "Organization", "Election", "Engagement", "Marketplace", "Operations", "Insights",
 ];
